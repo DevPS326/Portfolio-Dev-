@@ -69,5 +69,11 @@
     font-weight: 600;
 } 
 
+.about-skills img{
+    position: absolute;
+    height: 120px;
+    z-index: -1;
+}
+
 
 

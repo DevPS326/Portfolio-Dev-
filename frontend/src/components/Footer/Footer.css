@@ -1,0 +1,107 @@
+.site-footer{
+  width: 100%;
+  background: linear-gradient(264deg, #0f0f10 0%, #121114 40%, #0f0b12 100%);
+  color: #d8d8d8;
+  padding: 60px 170px; 
+  box-sizing: border-box;
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+.footer-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px; 
+  flex-wrap: wrap;
+}
+
+.footer-brand h3{
+  margin: 0;
+  font-size: 28px; 
+  font-weight: 800;
+  background: linear-gradient(270deg, #DF8908 10%, #B415FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.footer-tag{
+  margin: 8px 0 0;
+  color: #bdbdbd;
+  font-size: 15px; 
+}
+
+.footer-nav{
+  display: flex;
+  gap: 36px; 
+  align-items: center;
+}
+
+.footer-nav a{
+  color: #d8d8d8;
+  text-decoration: none;
+  font-size: 18px; 
+  transition: color .18s, transform .18s;
+}
+
+.footer-nav a:hover{
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.footer-social{
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.footer-social a{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px; 
+  height: 52px;
+  border-radius: 10px;
+  background: #23232b;
+  color: #d8d8d8;
+  text-decoration: none;
+  transition: transform .18s, background .18s;
+  font-size: 20px; 
+}
+
+.footer-social a svg{ 
+  width: 22px;
+  height: 22px;
+}
+
+.footer-social a:hover{
+  transform: translateY(-4px) scale(1.03);
+  background: linear-gradient(90deg,#DF8908 0%, #B415FF 100%);
+  color: #fff;
+}
+
+.footer-bottom{
+  margin-top: 28px;
+  border-top: 1px solid rgba(255,255,255,0.03);
+  padding-top: 20px;
+  color: #b0b0b0;
+  font-size: 14px; 
+  text-align: center;
+}
+
+
+@media (max-width: 900px){
+  .site-footer{ padding: 30px 20px; }
+  .footer-brand h3{ font-size: 22px; }
+  .footer-nav a{ font-size: 16px; }
+  .footer-social a{ width: 44px; height: 44px; }
+  .footer-bottom{ font-size: 13px; text-align: left; }
+}
+
+@media (max-width: 480px){
+  .footer-inner{ gap: 12px; }
+  .footer-brand h3{ font-size: 18px; }
+  .footer-nav{ gap: 10px; }
+  .footer-social a{ width: 40px; height: 40px; font-size: 18px; }
+  .footer-bottom{ text-align: center; }
+}

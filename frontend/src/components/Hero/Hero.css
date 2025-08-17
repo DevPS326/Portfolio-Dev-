@@ -42,18 +42,30 @@
     margin-bottom:50px;
 }
 
+/* make hero connect link white and button-like */
 .hero-connect{
-    padding:25px 45px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 50px;
+    transition: border .2s, transform .18s;
+    cursor: pointer;
     background : linear-gradient(264deg,#DA7C25 -5.09%, #B923E1 106.28%);
-    font-size: 22px;
-    cursor : pointer;
-    transition:0.5s;
-
 }
 
-.hero-connect:hover{
-    border : 2px solid white;
+/* anchor inside hero-connect */
+.hero-connect a{
+    color: #ffffff;        /* white text */
+    text-decoration: none;
+    padding: 22px 46px;
+    font-size: 22px;
+    font-weight: 600;
+    display: inline-block;
+    border-radius: 50px;
+}
+
+.hero-connect:hover a{
+    border : 2px solid rgba(255,255,255,0.12);
 }
 
 .hero-resume{
@@ -66,4 +78,26 @@
 
 .hero-resume:hover{
     border-color: #B415FF;
+}
+
+/* responsive hero */
+@media (max-width: 1024px){
+  .hero h1{ font-size: 56px; width: 85%; }
+  .hero p{ width: 75%; font-size: 20px; line-height: 34px; }
+  .hero img{ margin-top: 80px; max-width: 240px; }
+}
+
+@media (max-width: 768px){
+  .hero{ gap: 20px; padding: 24px 18px; }
+  .hero h1{ font-size: 36px; width: 100%; }
+  .hero p{ width: 100%; font-size: 16px; line-height: 28px; padding: 0 8px; }
+  .hero img{ margin-top: 40px; max-width: 180px; }
+  .hero-connect a{ padding: 14px 20px; font-size: 16px; }
+  .hero-resume{ padding: 14px 28px; font-size: 16px; }
+}
+
+@media (max-width: 420px){
+  .hero h1{ font-size: 28px; }
+  .hero p{ font-size: 14px; line-height: 22px; }
+  .hero img{ max-width: 140px; margin-top: 24px; }
 }

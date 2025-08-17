@@ -26,10 +26,9 @@ const RollingGallery = ({ autoplay = false, pauseOnHover = false, images = [] })
 
   const cylinderWidth = isScreenSizeSm ? 1 : 3000;
   const faceCount = images.length;
-  // fixed tile size (px) — change this value to control tile size
   const TILE_SIZE = 140;
   const dragFactor = 0.015;
-  const radius = cylinderWidth / (2.24 * Math.PI);
+  const radius = cylinderWidth / (2.25 * Math.PI);
 
   const rotation = useMotionValue(0);
   const controls = useAnimation();
@@ -125,9 +124,18 @@ const RollingGallery = ({ autoplay = false, pauseOnHover = false, images = [] })
                 width: `${TILE_SIZE}px`,
                 height: `${TILE_SIZE}px`,
                 transform: `rotateY(${i * (360 / faceCount)}deg) translateZ(${radius}px)`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                boxSizing: "border-box",
               }}
             >
-              <img src={url} alt="gallery" className="gallery-img" />
+              <img
+                src={url}
+                alt="gallery"
+                className="gallery-img"
+                style={{ width: "30%", height: "30%", objectFit: "contain" }}
+              />
             </div>
           ))}
         </motion.div>

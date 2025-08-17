@@ -8,7 +8,7 @@ import RollingGallery from '../RollingGallery/RollingGallery';
 
 const About = () => {
   return (
-    <div className="about">
+    <div id='about' className="about">
         <div className="about-title">
             <h1>About me</h1>
             <img src={theme} alt="" />
@@ -17,13 +17,14 @@ const About = () => {
           <div className="about-left">
             <img src={profilePic} alt="" />
             <div className="about-para">
-              <p>I’m someone who loves solving problems — whether it’s cracking a tricky algorithm in competitive programming or building a web app that feels effortless to use. Over time, I’ve built a solid foundation in data structures, algorithms, and full-stack development, blending creativity with technical skill to bring ideas to life. For me, coding isn’t just work — it’s how I think, create, and keep learning every single day.</p>
+              <p>I’m an undergraduate at IIT (ISM) Dhanbad who loves tackling problems — whether it’s breaking down a tricky algorithm in competitive programming or building a web app that feels intuitive to use. Over time, I’ve built a strong foundation in data structures, algorithms, and full-stack development, combining creativity with technical depth to bring ideas to life. For me, coding isn’t just a skill — it’s my way of thinking, creating, and continuously learning every single day.</p>
             </div>
           </div>
           <div className="about-right">
-            <div className="about-skills">
+            <div id='skills' className="about-skills">
               <h1>SKILLS</h1>
-              <RollingGallery autoplay={true} pauseOnHover={true} />
+              <img src={theme} alt="" />
+              <RollingGallery autoplay={false} pauseOnHover={true} />
             </div>
           </div>
         </div>

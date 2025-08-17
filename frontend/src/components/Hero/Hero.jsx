@@ -6,7 +6,7 @@ import TextType from '../TextType/TextType';
 
 const Hero = () => {
   return (
-    <div className="hero">
+    <div id="home" className="hero">
         <img src={profile_image} alt="" className="me" />
         <h1> 
         <TextType 
@@ -18,7 +18,7 @@ const Hero = () => {
         />
         </h1>
         <p>I’m someone who loves solving problems — whether it’s cracking a tricky algorithm in competitive programming or building a web app that feels effortless to use. Over time, I’ve built a solid foundation in data structures, algorithms, and full-stack development, blending creativity with technical skill to bring ideas to life. For me, coding isn’t just work — it’s how I think, create, and keep learning every single day.</p>
-        <div className="hero-connect">Connect with me</div>
+        <div className="hero-connect"><a href="#contact" onClick={() => setMenu("contact")}>Connect With Me</a></div>
         <div className="hero-resume">My resume</div>
         <div className="hero-action">
         </div>
