@@ -74,8 +74,8 @@ export const projects = {
     imageNote: 'Local release demo (Codeforces fixture server)',
     code: null,
     codeNote: 'Private repository: walkthrough on request',
-    live: null,
-    liveNote: 'Hosted 2.0 demo pending (needs hosting access)',
+    live: 'https://resolvex-eight.vercel.app',
+    liveNote: 'Production UI and API readiness verified; authenticated Codeforces sync not yet tested on hosted deployment',
   },
   pathovision: {
     title: 'PathoVision',
