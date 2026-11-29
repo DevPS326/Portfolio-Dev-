@@ -11,6 +11,9 @@ const Navbar = () => {
             <li className={menu==="home" ? "active" : ""}>
               <a href="#home" onClick={() => setMenu("home")}>Home</a>
             </li>
+            <li className={menu==="projects" ? "active" : ""}>
+              <a href="#projects" onClick={() => setMenu("projects")}>Projects</a>
+            </li>
             <li className={menu==="about" ? "active" : ""}>
               <a href="#about" onClick={() => setMenu("about")}>About Me</a>
             </li>

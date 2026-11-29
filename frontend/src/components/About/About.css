@@ -203,3 +203,9 @@
 
 
 
+
+/* Mobile overflow guard (the about block was 24px wider than a 390px viewport) */
+@media (max-width: 768px) {
+  .about-sections, .about-left, .about-right, .about-para { max-width: 100%; min-width: 0; }
+  .about-left img, .about-para img { max-width: 100%; height: auto; }
+}

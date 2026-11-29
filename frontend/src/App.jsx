@@ -7,7 +7,8 @@ import About from './components/About/About';
 import Navbar from './components/Navbar/Navbar';
 import RollingGallery from './components/RollingGallery/RollingGallery';
 import Contact from './components/Contact/Contact';
-import Footer from './components/footer/footer';
+import Footer from './components/Footer/Footer';
+import Projects from './components/Projects/Projects';
 
 const App = () => {
   return (
@@ -17,6 +18,7 @@ const App = () => {
       <Navbar/>
       <Hero />
       <TextType/>
+      <Projects/>
       <About/>
       <Contact/>
       <Footer/>

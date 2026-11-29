@@ -33,7 +33,7 @@ const TextType = ({
   const cursorRef = useRef(null);
   const containerRef = useRef(null);
 
-  const textArray = Array.isArray(text) ? text : [text];
+  const textArray = Array.isArray(text) ? text : [text ?? ""];
 
   const getRandomSpeed = () => {
     if (!variableSpeed) return typingSpeed;
