@@ -25,7 +25,7 @@ export const projects = {
       'Proved payment crash recovery by SIGKILLing API processes at seven checkout and fulfilment boundaries. Fixed lost notices (transactional outbox) and a reconciliation stall (per-order isolation).',
     ],
     image: eventease,
-    imageNote: 'Hosted mock-payment demo and recorded release walkthrough'
+    imageNote: 'Hosted mock-payment demo and recorded release walkthrough',
     code: null,
     codeNote: 'Private repository: walkthrough on request',
     live: 'https://devps326-eventease.vercel.app',
