@@ -35,7 +35,9 @@ const Card = ({ id, p, rank }) => (
         <ul className="bullets">{p.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
       </details>
       <div className="project-links">
-        {p.live ? <a className="btn primary" href={p.live} target="_blank" rel="noreferrer">Live demo</a> : <span className="btn disabled" aria-disabled="true">Live demo pending</span>}
+        {p.live ? <a className="btn primary" href={p.live} target="_blank" rel="noreferrer">Live demo</a>
+          : p.walkthrough ? <a className="btn primary" href={p.walkthrough} target="_blank" rel="noreferrer">Recorded walkthrough</a>
+          : <span className="btn disabled" aria-disabled="true">Live demo pending</span>}
         {p.code ? <a className="btn" href={p.code} target="_blank" rel="noreferrer">Source on GitHub</a> : <span className="btn disabled" aria-disabled="true">{p.codeNote}</span>}
       </div>
       <p className="project-note">{p.live ? p.liveNote : p.liveNote}</p>
@@ -66,9 +68,16 @@ const Projects = () => {
         <p className="role-headline">{role.headline}</p>
         <p>{role.summary}</p>
         {role.extra && <p className="role-extra">{role.extra}</p>}
+        {role.resume && <p className="role-extra"><a className="btn" href={role.resume} target="_blank" rel="noreferrer">Resume for this role (PDF)</a></p>}
       </div>
       <div className="project-list">
         {role.order.map((id, i) => <Card key={id} id={id} p={projects[id]} rank={i + 1} />)}
+      </div>
+      <div id="resumes" className="resumes" aria-labelledby="resumes-title">
+        <h3 id="resumes-title">Resumes by role (one page, PDF)</h3>
+        <ul>
+          {roles.map((r) => <li key={r.id}><a href={r.resume} target="_blank" rel="noreferrer">{r.label}</a></li>)}
+        </ul>
       </div>
       <p className="projects-foot">Metrics come from single local runs unless marked hosted. None of them describe production traffic or real users. Release verification work in November 2026 was AI-assisted (Claude Code, Codex) under my direction, and each project README says so.</p>
     </section>

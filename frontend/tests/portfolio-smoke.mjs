@@ -12,6 +12,12 @@ const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 await page.goto(base, { waitUntil: 'networkidle' });
+// First screen: the five projects are visible without scrolling.
+const heroCards = page.locator('.hero-projects li');
+assert.equal(await heroCards.count(), 5);
+const lastCard = await heroCards.nth(4).boundingBox();
+assert.ok(lastCard && lastCard.y + lastCard.height <= 900, 'hero project cards should be above the fold: ' + JSON.stringify(lastCard));
+if (shots) await page.screenshot({ path: `${shots}/portfolio-first-screen.png` });
 const titles = async () => page.locator('.project-card h3').allInnerTexts();
 assert.deepEqual(await titles(), ['EventEase', 'StreamForge', 'ResolveX', 'PathoVision', 'Revlytics']);
 const order = {};
@@ -24,7 +30,7 @@ for (const [id, first] of [['A1', 'EventEase'], ['A2', 'StreamForge'], ['B', 'Re
 await page.locator('.role-tabs button', { hasText: 'All projects' }).click();
 await page.locator('#projects').scrollIntoViewIfNeeded();
 if (shots) await page.screenshot({ path: `${shots}/portfolio-projects.png` });
-const links = await page.locator('.project-links a').evaluateAll((as) => as.map((a) => a.href));
+const links = [...new Set(await page.locator('.project-links a, .hero-live[href], .resumes a').evaluateAll((as) => as.map((a) => a.href)))];
 const status = {};
 for (const href of links) {
   const res = await page.request.get(href, { timeout: 120_000, maxRedirects: 5 });

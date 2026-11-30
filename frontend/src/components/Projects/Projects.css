@@ -32,3 +32,8 @@
 .project-note { font-size: .82rem; color: #bfb5d6; margin-top: 6px; }
 .projects-foot { margin-top: 22px; font-size: .85rem; color: #bfb5d6; }
 @media (max-width: 900px) { .project-card { grid-template-columns: 1fr; } .projects h2 { font-size: 2rem; } }
+.resumes { margin-top: 26px; background: rgba(20,14,34,.62); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 14px 18px; }
+.resumes h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.resumes ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
+.resumes a { display: inline-block; padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); color: #f2f0f7; text-decoration: none; }
+.resumes a:hover, .resumes a:focus-visible { border-color: #b99cff; }

@@ -1,24 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useAnimation, useTransform } from "motion/react";
 import "./RollingGallery.css";
+import docker from "../../assets/docker.svg";
+import mongodb from "../../assets/mongodb.svg";
+import node from "../../assets/node.svg";
+import html5 from "../../assets/html5.svg";
+import react from "../../assets/react.svg";
+import js from "../../assets/js.svg";
+import next from "../../assets/next.svg";
+import postgre from "../../assets/postgre.svg";
+import tailwind from "../../assets/tailwind.svg";
+import vercel from "../../assets/vercel.svg";
+import npm from "../../assets/npm.svg";
+import nodemon from "../../assets/nodemon.svg";
 
-const IMGS = [
-    "https://cdn4.iconfinder.com/data/icons/logos-and-brands/512/97_Docker_logo_logos-1024.png",
-    "https://cdn4.iconfinder.com/data/icons/logos-3/512/mongodb-2-1024.png",
-    "https://cdn4.iconfinder.com/data/icons/logos-3/454/nodejs-new-pantone-white-1024.png",
-    "https://cdn1.iconfinder.com/data/icons/logotypes/32/badge-html-5-1024.png",
-    "https://cdn4.iconfinder.com/data/icons/social-media-logos-6/512/121-css3-1024.png",
-    "https://cdn4.iconfinder.com/data/icons/logos-3/600/React.js_logo-1024.png",
-    "https://cdn.brandfetch.io/idVqW4ZoYq/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-    "https://cdn2.iconfinder.com/data/icons/designer-skills/128/code-programming-javascript-software-develop-command-language-1024.png",
-    "https://cdn.brandfetch.io/id2alue-rx/theme/dark/idqNI71Hra.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-    "https://cdn.brandfetch.io/idDpCfN4VD/theme/light/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-    "https://cdn.brandfetch.io/idjSeCeMle/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-    "https://cdn.brandfetch.io/idZHcZ_i7F/theme/dark/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-    "https://cdn.brandfetch.io/idMNEQh7-0/theme/dark/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-    
-
-];
+// Self-hosted logos (the hotlinked CDN logos were blocked and rendered as broken images).
+const IMGS = [docker, mongodb, node, html5, react, js, next, postgre, tailwind, vercel, npm, nodemon];
+const NAMES = ['Docker', 'MongoDB', 'Node.js', 'HTML5', 'React', 'JavaScript', 'Next.js', 'PostgreSQL', 'Tailwind CSS', 'Vercel', 'npm', 'nodemon'];
 
 const RollingGallery = ({ autoplay = false, pauseOnHover = false, images = [] }) => {
   images = IMGS;
@@ -132,7 +130,7 @@ const RollingGallery = ({ autoplay = false, pauseOnHover = false, images = [] })
             >
               <img
                 src={url}
-                alt="gallery"
+                alt={NAMES[i] || "technology logo"}
                 className="gallery-img"
                 style={{ width: "30%", height: "30%", objectFit: "contain" }}
               />
