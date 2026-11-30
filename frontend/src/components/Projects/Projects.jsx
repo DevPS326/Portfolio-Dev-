@@ -38,6 +38,7 @@ const Card = ({ id, p, rank }) => (
         {p.live ? <a className="btn primary" href={p.live} target="_blank" rel="noreferrer">Live demo</a>
           : p.walkthrough ? <a className="btn primary" href={p.walkthrough} target="_blank" rel="noreferrer">Recorded walkthrough</a>
           : <span className="btn disabled" aria-disabled="true">Live demo pending</span>}
+        {p.live && p.walkthrough && <a className="btn" href={p.walkthrough} target="_blank" rel="noreferrer">Recorded walkthrough</a>}
         {p.code ? <a className="btn" href={p.code} target="_blank" rel="noreferrer">Source on GitHub</a> : <span className="btn disabled" aria-disabled="true">{p.codeNote}</span>}
       </div>
       <p className="project-note">{p.live ? p.liveNote : p.liveNote}</p>
