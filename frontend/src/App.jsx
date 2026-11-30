@@ -1,12 +1,12 @@
 import React from 'react';
-import { ArrowUpRight, ArrowRight, Github, Linkedin, Mail, FileText, Check, MoveDownRight } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Github, Linkedin, Mail, FileText, MoveDownRight } from 'lucide-react';
 import eventeaseImage from './assets/projects/eventease.jpg';
 import streamforgeImage from './assets/projects/streamforge.jpg';
 import resolvexImage from './assets/projects/resolvex.jpg';
 import pathovisionImage from './assets/projects/pathovision.jpg';
 import revlyticsImage from './assets/projects/revlytics.jpg';
 
-const RESUME_URL = 'https://drive.google.com/file/d/19hegfoK0lakNKQjI0Vyy1QsegEZK9Pl3/view';
+const RESUME_URL = '/Dev_Pratap_Singh_Resume.pdf';
 
 const work = [
   {
