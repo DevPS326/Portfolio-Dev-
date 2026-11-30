@@ -321,3 +321,151 @@ h1,h2,h3,p { margin: 0; }
  html { scroll-behavior:auto; }
  *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; }
 }
+
+
+/* Real-photo pixel mosaic: the uploaded portrait, not a generated likeness.
+   The canvas owns scroll-linked fragmentation; a low-key image is only a fallback. */
+.hero-main {
+  grid-template-columns: minmax(0, 1.1fr) minmax(330px, .87fr);
+  align-items: center;
+  column-gap: clamp(22px, 3.2vw, 70px);
+  padding: 55px 0 70px;
+}
+.hero-copy h1 {
+  font-size: clamp(58px, 6.25vw, 105px);
+  line-height: .985;
+}
+.hero-nameplate {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 10px/1.5 var(--font-mono);
+  color: #e8a871;
+  letter-spacing: .12em;
+  margin-bottom: 29px;
+}
+.hero-nameplate span {
+  color: #96a9b0;
+  font-weight: 400;
+  letter-spacing: .04em;
+}
+.pixel-portrait {
+  --portrait-progress: 0;
+  position: relative;
+  width: 100%;
+  max-width: 525px;
+  justify-self: end;
+  min-width: 0;
+  isolation: isolate;
+}
+.pixel-portrait-topline,
+.pixel-portrait-bottomline {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  font: 500 9px/1.5 var(--font-mono);
+  letter-spacing: .09em;
+  color: #aec0c0;
+}
+.pixel-portrait-topline { padding: 0 2px 15px; }
+.pixel-portrait-bottomline { padding: 15px 2px 0; color: #a9c4b4; }
+.pixel-portrait-bottomline span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.pixel-portrait-bottomline i {
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+  background: #e8a871;
+  display: inline-block;
+}
+.pixel-portrait-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: .86;
+  background:
+    radial-gradient(ellipse 62% 54% at 55% 36%, rgba(193,125,67,.21), transparent 88%),
+    linear-gradient(145deg, #15242b 0%, #0b161d 75%);
+  border: 1px solid #395159;
+  overflow: hidden;
+}
+.pixel-portrait-art::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  opacity: .20;
+  background-image:
+    linear-gradient(90deg, rgba(147,178,176,.24) 1px, transparent 1px),
+    linear-gradient(rgba(147,178,176,.24) 1px, transparent 1px);
+  background-size: 23px 23px;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.pixel-portrait-art::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  box-shadow: inset 0 0 65px rgba(9,18,22,.5);
+  pointer-events: none;
+}
+.pixel-portrait-art canvas {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.pixel-portrait-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 59%;
+  opacity: .68;
+  filter: saturate(.88) contrast(1.05);
+  -webkit-mask-image: radial-gradient(ellipse 58% 55% at 51% 60%, black 44%, transparent 100%);
+  mask-image: radial-gradient(ellipse 58% 55% at 51% 60%, black 44%, transparent 100%);
+}
+.pixel-portrait.is-ready .pixel-portrait-fallback { display: none; }
+.pixel-portrait-crosshair {
+  width: 19px;
+  height: 19px;
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  border-color: rgba(232,168,113,.82);
+  border-style: solid;
+}
+.crosshair-tl { left: 14px; top: 14px; border-width: 1px 0 0 1px; }
+.crosshair-br { right: 14px; bottom: 14px; border-width: 0 1px 1px 0; }
+
+@media (max-width: 1080px) {
+  .hero-main { display: flex; flex-direction: column; align-items: flex-start; gap: 46px; }
+  .hero-copy h1 { font-size: clamp(62px, 9vw, 105px); }
+  .pixel-portrait { justify-self: auto; align-self: center; width: min(100%, 545px); }
+}
+@media (max-width: 680px) {
+  .hero-main { gap: 28px; padding: 37px 0 57px; }
+  .hero-nameplate { font-size: 9px; margin-bottom: 20px; }
+  .hero-nameplate span { font-size: 8px; }
+  .hero-copy h1 { font-size: clamp(54px, 11.8vw, 82px); }
+  .pixel-portrait { order: -1; width: min(100%, 390px); }
+  .pixel-portrait-art { aspect-ratio: 1.02; }
+  .pixel-portrait-topline, .pixel-portrait-bottomline { font-size: 8px; }
+  .pixel-portrait-topline { padding-bottom: 11px; }
+  .pixel-portrait-bottomline { padding-top: 11px; }
+  .hero-deck { margin-top: 22px; }
+}
+@media (max-width: 380px) {
+  .pixel-portrait-topline, .pixel-portrait-bottomline { font-size: 7px; }
+  .hero-copy h1 { font-size: 51px; }
+}
