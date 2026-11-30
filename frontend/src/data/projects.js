@@ -78,7 +78,7 @@ export const projects = {
     code: null,
     codeNote: 'Private repository: walkthrough on request',
     live: 'https://resolvex-eight.vercel.app',
-    liveNote: 'Sign up and connect any public Codeforces handle. The free server can take ~30 s to wake. Hosted journey verified: sync → skills → reasoned recommendations → coach',
+    liveNote: 'One click: "Try the demo, no sign-up" opens a 24-hour guest workspace on a real public handle. The free server can take ~30 s to wake. Hosted journey verified: sync → skills → reasoned recommendations → coach',
   },
   pathovision: {
     title: 'PathoVision',
