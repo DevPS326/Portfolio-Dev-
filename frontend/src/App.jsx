@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowUpRight, ArrowRight, Github, Linkedin, Mail, FileText, MoveDownRight } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Github, Linkedin, Mail, FileText } from 'lucide-react';
+import PixelPortrait from './components/PixelPortrait';
 import eventeaseImage from './assets/projects/eventease.jpg';
 import streamforgeImage from './assets/projects/streamforge.jpg';
 import resolvexImage from './assets/projects/resolvex.jpg';
@@ -166,21 +167,12 @@ function App() {
           <div className="hero-intro"><span className="status-indicator"><span/> BUILDING AT THE INTERSECTION OF BACKEND, AI & ML</span><span className="hero-location">IIT (ISM) DHANBAD · CLASS OF 2027</span></div>
           <div className="hero-main">
             <div className="hero-copy">
+              <p className="hero-nameplate">DEV PRATAP SINGH <span> / SYSTEMS · AI · ML</span></p>
               <h1>Software that<br/><em>holds up</em> when<br/>things break<span className="hero-fullstop">.</span></h1>
               <p className="hero-deck">I'm Dev — a software engineer focused on dependable backends, thoughtful AI products, and ML that can be measured. I build the product, then test the assumptions that could break it.</p>
               <div className="hero-cta"><a className="button button-light" href="#work">See selected work <ArrowRight size={18}/></a><a className="text-cta" href={RESUME_URL} target="_blank" rel="noopener noreferrer">View resume <ArrowUpRight size={16}/></a></div>
             </div>
-            <div className="hero-aside" aria-label="Engineering focus">
-              <div className="aside-top"><span>WORKING PRINCIPLE</span><span>01—04</span></div>
-              <div className="flow-diagram">
-                <div className="flow-node"><span>01</span><b>Build the system</b><small>Products people can use</small></div>
-                <div className="flow-connector"><i/><i/><i/></div>
-                <div className="flow-node"><span>02</span><b>Break the happy path</b><small>Crashes, contention, bad outputs</small></div>
-                <div className="flow-connector"><i/><i/><i/></div>
-                <div className="flow-node active"><span>03</span><b>Measure what survived</b><small>Tests, baselines, recovery</small></div>
-              </div>
-              <div className="aside-bottom"><span className="small-live-dot"/> NOT JUST A PRETTY DEMO <MoveDownRight size={18}/></div>
-            </div>
+            <PixelPortrait />
           </div>
           <div className="hero-bottom"><span>SELECTED EVIDENCE / NOT PRODUCTION TRAFFIC</span><a href="#proof">Scroll to the numbers <span>↓</span></a></div>
         </section>
