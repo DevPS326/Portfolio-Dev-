@@ -24,3 +24,6 @@ body{
 @media (max-width: 480px){
   html{ font-size: 13px; }
 }
+/* Dark base colour: the page text is white, so it must stay readable before the decorative
+   WebGL background loads, and for visitors who prefer reduced motion (no background). */
+html, body { background: radial-gradient(1200px 700px at 70% 0%, #3b0d8c 0%, #170833 45%, #0b0616 100%) fixed; background-color: #0b0616; }
