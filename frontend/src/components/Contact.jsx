@@ -32,7 +32,7 @@ export default function Contact() {
     <section id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="contact-grid">
         <div data-reveal>
-          <p className="label accent">06 / Let’s talk</p>
+          <p className="label accent">07 / Let’s talk</p>
           <h2 id="contact-title" className="display contact-title">Something worth building? <span className="italic">Say hello.</span></h2>
           <p className="section-sub">Roles, collaborations, or a system you want someone to try to break. I read everything.</p>
           <a className="contact-email" href={`mailto:${person.email}`}><Scramble text={person.email} /></a>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { about, disciplines, journey, method, projects, proof } from '../data/site';
+import { about, disciplines, journey, method, projects, proof, technicalSkills } from '../data/site';
 
 export function Proof() {
   return (
@@ -21,7 +21,7 @@ export function About() {
   return (
     <section id="about" className="section about" aria-labelledby="about-title">
       <div className="section-head" data-reveal>
-        <p className="label accent">02 / The person behind the work</p>
+        <p className="label accent">03 / The person behind the work</p>
       </div>
       <div className="about-grid">
         <h2 id="about-title" className="display" data-reveal>
@@ -37,6 +37,12 @@ export function About() {
         </div>
       </div>
       <Disciplines />
+      <div className="skills-summary" data-reveal>
+        <h3>Technical skills</h3>
+        <dl className="facts">
+          {technicalSkills.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </div>
     </section>
   );
 }
@@ -59,7 +65,8 @@ function Disciplines() {
         <p>{d.line}</p>
         <p className="disc-links">
           {d.projects.map((id) => <a key={id} href={`#project-${id}`}>{projects[id].title} ↗</a>)}
-          {d.id === 'data' && <span>Adani internship ↓</span>}
+          {d.experience && <a href={`#experience-${d.experience}`}>ResolveX experience ↗</a>}
+          {d.id === 'data' && <a href="#experience-adani">Adani internship ↓</a>}
         </p>
       </div>
     </div>
@@ -70,7 +77,7 @@ export function Method() {
   return (
     <section id="method" className="section method" aria-labelledby="method-title">
       <div className="section-head" data-reveal>
-        <p className="label accent">03 / How I work</p>
+        <p className="label accent">04 / How I work</p>
         <h2 id="method-title" className="display">Three habits. <span className="italic">No exceptions.</span></h2>
       </div>
       <ol className="method-list">
@@ -91,7 +98,7 @@ export function Journey() {
   return (
     <section id="journey" className="section journey" aria-labelledby="journey-title">
       <div className="section-head" data-reveal>
-        <p className="label accent">04 / So far</p>
+        <p className="label accent">05 / So far</p>
         <h2 id="journey-title" className="display">Started with curiosity. <span className="italic">Kept asking what breaks.</span></h2>
       </div>
       <ol className="timeline">
@@ -101,6 +108,7 @@ export function Journey() {
             <div>
               <h3>{j.title}</h3>
               <p>{j.body}</p>
+              {j.links && <p className="timeline-links">{j.links.map((l) => <a key={l.label} href={l.href} className="link" target="_blank" rel="noreferrer">{l.label} ↗</a>)}</p>}
             </div>
           </li>
         ))}

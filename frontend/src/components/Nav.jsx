@@ -3,9 +3,10 @@ import { Scramble } from '../lib/motion';
 
 const LINKS = [
   ['work', 'Work', '01'],
-  ['about', 'About', '02'],
-  ['method', 'Method', '03'],
-  ['journey', 'Journey', '04'],
+  ['experience', 'Experience', '02'],
+  ['about', 'About', '03'],
+  ['method', 'Method', '04'],
+  ['journey', 'Journey', '05'],
 ];
 
 export default function Nav() {
@@ -30,7 +31,7 @@ export default function Nav() {
               <Scramble text={label} /> <span className="nav-n">/{n}</span>
             </a>
           ))}
-          <a href="/Dev_Pratap_Singh_Resume.pdf" target="_blank" rel="noreferrer" onClick={() => setOpen(false)}><Scramble text="Résumé" /> <span className="nav-n">/05</span></a>
+          <a href="/Dev_Pratap_Singh_Resume.pdf" target="_blank" rel="noreferrer" onClick={() => setOpen(false)}><Scramble text="Résumé" /> <span className="nav-n">/06</span></a>
         </nav>
         <a href="#contact" className="nav-cta"><Scramble text="Let’s talk" /> <span aria-hidden="true">↗</span></a>
         <button type="button" className="nav-menu" aria-expanded={open} aria-label="Menu" onClick={() => setOpen((v) => !v)}>

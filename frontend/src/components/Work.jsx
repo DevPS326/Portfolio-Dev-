@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { lenses, projects, resume } from '../data/site';
+import { additionalProjects, lenses, projects, resume } from '../data/site';
 import { Scramble } from '../lib/motion';
 
 // #work-A1 (and the older #projects-A1) open the site on a résumé lens.
@@ -24,8 +24,8 @@ export default function Work() {
     <section id="work" className="section work" aria-labelledby="work-title">
       <div className="section-head work-head" data-reveal>
         <p className="label accent">01 / Selected work</p>
-        <h2 id="work-title" className="display">Five projects. <span className="italic">Each one pushed until it broke.</span></h2>
-        <p className="section-sub">Every number below comes from a recorded run in the project’s repository. The demos run on free hosting, so the first visit can take a moment to wake up.</p>
+        <h2 id="work-title" className="display">Selected projects. <span className="italic">Built and tested.</span></h2>
+        <p className="section-sub">Three flagship projects from my current résumé, with recorded results. Hosted demos run on free tiers; Mine Change Detection runs locally.</p>
       </div>
 
       <div id="resumes" className="lens" data-reveal>
@@ -39,12 +39,19 @@ export default function Work() {
         </div>
         <p className="lens-pitch">
           {lens.pitch ? `${lens.pitch} ` : 'The work, reordered for the role you are hiring for. '}
+          {lens.related && <><a href={lens.related.href} className="link">{lens.related.label} ↗</a>{' · '}</>}
           <a href={resume} target="_blank" rel="noreferrer" className="link">Read the one-page résumé (PDF) ↗</a>
         </p>
       </div>
 
       <div className="projects">
         {lens.order.map((id, i) => <Project key={id} id={id} n={i + 1} />)}
+      </div>
+      <div className="additional-work" aria-labelledby="additional-title" data-reveal>
+        <h3 id="additional-title">Additional verified work</h3>
+        <div className="additional-grid">
+          {additionalProjects.map((id) => <AdditionalProject key={id} id={id} />)}
+        </div>
       </div>
     </section>
   );
@@ -63,14 +70,14 @@ function Project({ id, n }) {
       <div className="project-grid">
         <a className="project-shot" href={p.live || p.code} target="_blank" rel="noreferrer" aria-label={`Open ${p.title}`}>
           <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" />
-          <span className="shot-cta">Open live ↗</span>
+          <span className="shot-cta">{p.live ? 'Open live ↗' : 'Open repository ↗'}</span>
         </a>
         <div className="project-text">
           <h4 className="label">The problem</h4>
           <p>{p.problem}</p>
           <h4 className="label">What I built</h4>
           <p>{p.built}</p>
-          <h4 className="label accent">How I tried to break it</h4>
+          <h4 className="label accent">Verified results</h4>
           <p>{p.proof}</p>
           <ul className="chips" aria-label="Results">{p.stats.map((s) => <li key={s}>{s}</li>)}</ul>
           <p className="stack">{p.stack.join(' · ')}</p>
@@ -83,6 +90,28 @@ function Project({ id, n }) {
           <p className="note">{p.note}</p>
         </div>
       </div>
+    </article>
+  );
+}
+
+function AdditionalProject({ id }) {
+  const p = projects[id];
+  return (
+    <article id={`project-${id}`} className="additional-card">
+      <a href={p.live || p.code} target="_blank" rel="noreferrer" className="project-shot" aria-label={`Open ${p.title}`}>
+        <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" />
+        <span className="shot-cta">{p.live ? 'Open live ↗' : 'Open repository ↗'}</span>
+      </a>
+      <p className="label">{p.kind}</p>
+      <h4>{p.title}</h4>
+      <p>{p.proof}</p>
+      <ul className="chips" aria-label="Results">{p.stats.map((s) => <li key={s}>{s}</li>)}</ul>
+      <p className="stack">{p.stack.join(' · ')}</p>
+      <div className="project-links">
+        {p.live && <a className="btn btn-solid sm" href={p.live} target="_blank" rel="noreferrer">Live demo ↗</a>}
+        {p.code && <a className="btn btn-line sm" href={p.code} target="_blank" rel="noreferrer">Code ↗</a>}
+      </div>
+      <p className="note">{p.note}</p>
     </article>
   );
 }

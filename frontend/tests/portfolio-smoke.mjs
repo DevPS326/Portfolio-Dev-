@@ -1,4 +1,4 @@
-// Portfolio smoke test: hero and portrait on the first screen, five projects, résumé lenses
+// Portfolio smoke test: hero and portrait on the first screen, three flagship projects, additional work and experience, résumé lenses
 // reorder them, every project and résumé link resolves, mobile fits, no console errors.
 //   node tests/portfolio-smoke.mjs <base-url> [screenshot-dir]
 import { createRequire } from 'node:module';
@@ -23,16 +23,16 @@ assert.ok(actions && actions.y + actions.height <= 900, 'hero actions should be 
 if (shots) await page.screenshot({ path: `${shots}/portfolio-first-screen.png` });
 
 const titles = async () => page.locator('.project-title').allInnerTexts();
-assert.deepEqual(await titles(), ['EventEase', 'StreamForge', 'ResolveX', 'PathoVision', 'Revlytics']);
+assert.deepEqual(await titles(), ['StreamForge', 'EventEase', 'Mine Change Detection']);
 const order = {};
-for (const [label, first] of [['Full-stack', 'EventEase'], ['Backend / SDE', 'StreamForge'], ['Full-stack AI', 'ResolveX'], ['Machine learning', 'PathoVision'], ['Analytics', 'Revlytics']]) {
+for (const [label, first] of [['Full-stack', 'EventEase'], ['Backend / SDE', 'StreamForge'], ['Full-stack AI', 'StreamForge'], ['Machine learning', 'Mine Change Detection'], ['Analytics', 'Mine Change Detection']]) {
   await page.locator('.lens-tabs button', { hasText: label }).first().click();
   const t = await titles();
   assert.equal(t[0], first, `lens ${label}`);
   order[label] = t.slice(0, 2);
 }
 await page.locator('.lens-tabs button', { hasText: 'Everything' }).click();
-const links = [...new Set(await page.locator('.project-links a, .lens a').evaluateAll((as) => as.map((a) => a.href)))];
+const links = [...new Set(await page.locator('.project-links a, .lens a[href^="/Dev_"]').evaluateAll((as) => as.map((a) => a.href)))];
 const status = {};
 for (const href of links) {
   const res = await page.request.get(href, { timeout: 120_000, maxRedirects: 5 });
@@ -42,7 +42,9 @@ assert.ok(Object.values(status).every((s) => s < 400), JSON.stringify(status));
 
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(base + '#work-C', { waitUntil: 'networkidle' });
-assert.equal((await titles())[0], 'PathoVision');
+assert.equal((await titles())[0], 'Mine Change Detection');
+assert.deepEqual(await page.locator('.experience-heading h3').allInnerTexts(), ['ResolveX', 'Adani Natural Resources', 'Voke AI']);
+assert.deepEqual(await page.locator('.additional-card h4').allInnerTexts(), ['PathoVision', 'Revlytics']);
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 assert.ok(overflow <= 1, 'horizontal overflow on mobile: ' + overflow);
 if (shots) await page.screenshot({ path: `${shots}/portfolio-mobile.png` });

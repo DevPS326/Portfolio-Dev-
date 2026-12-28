@@ -1,6 +1,7 @@
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Work from './components/Work';
+import Experience from './components/Experience';
 import Contact from './components/Contact';
 import { Proof, About, Method, Journey } from './components/Sections';
 import { MotionProvider, Scramble } from './lib/motion';
@@ -16,6 +17,7 @@ function Page() {
         <Hero />
         <Proof />
         <Work />
+        <Experience />
         <About />
         <Method />
         <Journey />
