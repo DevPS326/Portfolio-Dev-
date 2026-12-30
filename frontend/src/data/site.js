@@ -1,6 +1,7 @@
 // Everything the site says lives here. Every number is tied to a recorded run in the
 // project's repository (docs/portfolio/, results/ or the hosted-check evidence); nothing
 // here claims production traffic, users or revenue.
+import proofrun from '../assets/projects/proofrun.jpg';
 import eventease from '../assets/projects/eventease.jpg';
 import streamforge from '../assets/projects/streamforge.jpg';
 import resolvex from '../assets/projects/resolvex.jpg';
@@ -70,7 +71,7 @@ export const disciplines = [
     id: 'ml',
     label: 'ML & AI',
     line: 'Model evaluation on held-out splits, and AI that has to show its evidence before it speaks.',
-    projects: ['mine-change-detection', 'pathovision'],
+    projects: ['proofrun', 'mine-change-detection', 'pathovision'],
     experience: 'resolvex',
   },
   {
@@ -82,6 +83,21 @@ export const disciplines = [
 ];
 
 export const projects = {
+  proofrun: {
+    title: 'ProofRun',
+    kind: 'Developer tools · Coding agents',
+    headline: 'What evidence should a coding agent show before it calls a bug fixed?',
+    problem: 'A plausible patch can leave the original bug in place. A passing test tells little if the agent also changed the test.',
+    built: 'Built a TypeScript CLI that runs repairs in isolated Docker workspaces. It freezes a failing reproduction, reruns it against the patch, checks existing tests and records a replayable journal.',
+    proof: 'Replay the recorded Docker run to inspect the failing test, the edit and the passing checks. A separate evaluator uses hidden tests to score repairs independently of the agent’s completion claim.',
+    stats: ['Frozen reproduction', 'Protected tests', 'Replayable runs'],
+    stack: ['TypeScript', 'Node.js', 'Docker', 'GitHub Actions'],
+    image: proofrun,
+    live: 'https://proofrun-one.vercel.app/',
+    code: 'https://github.com/DevPS326/proofrun',
+    extra: { label: 'Run locally', href: 'https://github.com/DevPS326/proofrun#start-in-five-minutes' },
+    note: 'The dashboard replays recorded runs. The published baseline does not establish a higher solve rate.',
+  },
   eventease: {
     title: 'EventEase',
     kind: 'Event passes, payments & crowds',
@@ -116,15 +132,15 @@ export const projects = {
     kind: 'Satellite imagery · Land-change segmentation',
     headline: 'Detecting mining-related land change from pairs of satellite images.',
     problem: 'Environmental inspections need a defensible way to identify places that may have changed between satellite observations.',
-    built: 'Trained a Siamese U-Net with a shared ResNet-34 encoder in PyTorch. The local CPU ONNX/FastAPI demo accepts aligned older and newer images, predicts a change mask, and overlays it on the newer image.',
+    built: 'Trained a Siamese U-Net with a shared ResNet-34 encoder in PyTorch. Run the ONNX model in your browser to overlay predicted changes on the newer image, or serve it locally with FastAPI.',
     proof: 'The original run achieved pooled change-class F1 of 0.6862 versus 0.3222 for the best tested baseline on the official 30-mine test split (19,355 patches). The trained ONNX model was checked through the local API on six validation examples.',
     stats: ['0.69 F1', '0.32 best baseline F1', '30-mine official test split'],
     stack: ['Python', 'PyTorch', 'ResNet-34', 'Siamese U-Net', 'ONNX', 'FastAPI'],
     image: mineChange,
-    live: null,
+    live: 'https://mine-change-detection.vercel.app/',
     code: 'https://github.com/DevPS326/mine-change-detection',
     extra: { label: 'Model & local demo', href: 'https://github.com/DevPS326/mine-change-detection#run-the-demo-locally-cpu' },
-    note: 'Research prototype, not a live public inference service. The original test split audit found one test patch sharing exact image hashes with training; the score has not been recomputed after deduplication. Predictions do not establish regulatory or environmental conclusions.',
+    note: 'Research prototype. The original test split audit found one test patch sharing exact image hashes with training; the score has not been recomputed after deduplication. Predictions do not establish regulatory or environmental conclusions.',
   },
   pathovision: {
     title: 'PathoVision',
@@ -235,7 +251,8 @@ export const journey = [
   { when: 'Summer 2026', title: 'Data & systems intern, Adani Natural Resources.', body: 'Cleaned heterogeneous operational reports into a 34-parameter dataset, built risk-weighted scoring and deviation flags, presented to senior leadership. Earned a pre-placement offer.' },
   { when: '2026', title: 'Building ResolveX as an independent product.', body: 'Own product and backend engineering, Codeforces integration, deterministic recommendations and an evidence-grounded AI coach.' },
   { when: '2026', title: 'Contributing to open-source scientific ML.', body: 'Proposed fixes in ML4SCI/GENIE PR #26 for per-jet particle grouping and angular offsets, and PR #27 for degenerate Laplacians in Chebyshev preprocessing.', links: [{ label: 'PR #26', href: 'https://github.com/ML4SCI/GENIE/pull/26' }, { label: 'PR #27', href: 'https://github.com/ML4SCI/GENIE/pull/27' }] },
-  { when: 'Dec 2026', title: 'Mine Change Detection.', body: 'Trained a Siamese U-Net with ResNet-34 and released a reproducible local ONNX/FastAPI inference demo; the official split scores are 0.69 F1 versus 0.32 for the best tested baseline.' },
+  { when: 'Dec 2026', title: 'ProofRun.', body: 'Built a coding-agent CLI with protected tests, Docker isolation and a public evidence replay.' },
+  { when: 'Dec 2026', title: 'Mine Change Detection.', body: 'Trained a Siamese U-Net with ResNet-34 and released browser and local inference demos. Official split scores are 0.69 F1 versus 0.32 for the best tested baseline.' },
   { when: 'Expected May 2027', title: 'Graduating.', body: 'Open to conversations about backend, full-stack and applied-ML work.' },
 ];
 
@@ -243,10 +260,10 @@ export const resume = '/Dev_Pratap_Singh_Resume.pdf';
 
 // Focus lenses reorder the selected work for the role you are hiring for.
 export const lenses = [
-  { id: 'all', label: 'Everything', order: ['streamforge', 'eventease', 'mine-change-detection'] },
-  { id: 'A1', label: 'Full-stack', pitch: 'End-to-end products with transactional correctness and recoverable workers.', order: ['eventease', 'streamforge', 'mine-change-detection'] },
-  { id: 'A2', label: 'Backend / SDE', pitch: 'Leases, outboxes, resumable transfers and payment reconciliation, backed by measured tests.', order: ['streamforge', 'eventease', 'mine-change-detection'] },
-  { id: 'B', label: 'Full-stack AI', pitch: 'My independent product ResolveX uses a deterministic core and AI-assisted coaching that cites validated evidence.', related: { label: 'ResolveX experience', href: '#experience-resolvex' }, order: ['streamforge', 'eventease', 'mine-change-detection'] },
-  { id: 'C', label: 'Machine learning', pitch: 'Change segmentation, held-out evaluation, baseline comparisons and local ONNX inference.', related: { label: 'PathoVision (additional work)', href: '#project-pathovision' }, order: ['mine-change-detection', 'streamforge', 'eventease'] },
-  { id: 'D', label: 'Analytics', pitch: 'Traceable operational data, comparative benchmarks and reconciled KPIs.', related: { label: 'Revlytics (additional work)', href: '#project-revlytics' }, order: ['mine-change-detection', 'eventease', 'streamforge'] },
+  { id: 'all', label: 'Everything', order: ['streamforge', 'eventease', 'mine-change-detection', 'proofrun'] },
+  { id: 'A1', label: 'Full-stack', pitch: 'End-to-end products with transactional correctness and recoverable workers.', order: ['eventease', 'streamforge', 'mine-change-detection', 'proofrun'] },
+  { id: 'A2', label: 'Backend / SDE', pitch: 'Leases, outboxes, resumable transfers and payment reconciliation, backed by measured tests.', order: ['streamforge', 'eventease', 'mine-change-detection', 'proofrun'] },
+  { id: 'B', label: 'Full-stack AI', pitch: 'My independent product ResolveX uses a deterministic core and AI-assisted coaching that cites validated evidence.', related: { label: 'ResolveX experience', href: '#experience-resolvex' }, order: ['proofrun', 'streamforge', 'eventease', 'mine-change-detection'] },
+  { id: 'C', label: 'Machine learning', pitch: 'Change segmentation, held-out evaluation, baseline comparisons and browser ONNX inference.', related: { label: 'PathoVision (additional work)', href: '#project-pathovision' }, order: ['mine-change-detection', 'streamforge', 'eventease', 'proofrun'] },
+  { id: 'D', label: 'Analytics', pitch: 'Traceable operational data, comparative benchmarks and reconciled KPIs.', related: { label: 'Revlytics (additional work)', href: '#project-revlytics' }, order: ['mine-change-detection', 'eventease', 'streamforge', 'proofrun'] },
 ];
